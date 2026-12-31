@@ -18,7 +18,8 @@ router.post('/', async (req, res) => {
 
 // Claim: check and update in ONE operation, so two people cannot both claim
 router.patch('/:id/claim', async (req, res) => {
-  const name = String(req.body?.claimedBy ?? '').trim();
+  const claimedBy = req.body?.claimedBy;
+  const name = typeof claimedBy === 'string' ? claimedBy.trim() : '';
   if (!name) return res.status(400).json({ message: 'Your name is required' });
 
   const donation = await Donation.findOneAndUpdate(
