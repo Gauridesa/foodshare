@@ -1,7 +1,9 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
 import donations from './routes/donations.js';
+
 
 const app = express();
 app.use(cors());

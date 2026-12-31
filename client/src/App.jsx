@@ -6,8 +6,14 @@ export default function App() {
   const [donations, setDonations] = useState([]);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState('');
 
   const load = async () => setDonations(await api.getDonations());
+  const normalizedSearch = search.trim().toLowerCase();
+  const filteredDonations = donations.filter((donation) =>
+    donation.food.toLowerCase().includes(normalizedSearch) ||
+    donation.location.toLowerCase().includes(normalizedSearch)
+  );
 
   useEffect(() => {
     load().catch((e) => setError(e.message)).finally(() => setLoading(false));
@@ -43,9 +49,21 @@ export default function App() {
         <DonationForm onAdd={(d) => run(() => api.addDonation(d))} />
         <section>
           <h2>Food near its best-before time</h2>
+          <label>
+            Search food or pickup location
+            <input
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Try rice or a location"
+            />
+          </label>
           {loading && <p>Loading…</p>}
-          {!loading && donations.length === 0 && <p>No food listed yet. Post the first donation.</p>}
-          {donations.map((d) => (
+          {!loading && donations.length === 0 && !normalizedSearch && <p>No food listed yet. Post the first donation.</p>}
+          {!loading && normalizedSearch && filteredDonations.length === 0 && (
+            <p>No donations match your search. Try another food name or pickup location.</p>
+          )}
+          {filteredDonations.map((d) => (
             <article key={d._id} className={d.status}>
               <h3>{d.food}, {d.servings} servings</h3>
               <p>Pickup: {d.location}. Call {d.contact}.</p>
