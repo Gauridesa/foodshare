@@ -122,8 +122,6 @@ The following checks were performed:
 
 ## Screenshots
 
-_## Screenshots
-
 ### 1. FoodShare Home Page
 ![FoodShare Home Page](screenshots/home.png)
 
