@@ -49,7 +49,7 @@ React Frontend → REST API (Express.js) → Mongoose → MongoDB
 
 ### Prerequisites
 
-- - Node.js 20.19 or later
+- Node.js 20.19 or later
 - npm
 - MongoDB local installation or MongoDB Atlas account
 - Git
