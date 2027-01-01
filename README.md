@@ -49,7 +49,7 @@ React Frontend → REST API (Express.js) → Mongoose → MongoDB
 
 ### Prerequisites
 
-- Node.js 20.6 or later
+- - Node.js 20.19 or later
 - npm
 - MongoDB local installation or MongoDB Atlas account
 - Git
@@ -101,7 +101,7 @@ Open the local URL displayed by Vite in your terminal (usually `http://localhost
 
 ### 4. Run backend tests
 
-From the project root:
+Keep the backend running, then open another terminal from the project root:
 
 ```bash
 cd server
@@ -112,7 +112,7 @@ npm test
 
 The following checks were performed:
 
-- Backend API tests: 3 tests passed.
+- Backend API tests: 4 tests passed, 0 failed.
 - Frontend production build: completed successfully using `npm run build`.
 - Donation creation: manually verified.
 - Donation claiming: manually verified.
@@ -122,26 +122,42 @@ The following checks were performed:
 
 ## Screenshots
 
-_Add screenshots of the application here._
+_## Screenshots
 
-Suggested screenshots:
-1. FoodShare home page.
-2. Donation creation form.
-3. Donation listing and search.
-4. Search results and no-results message.
-5. Claimed donation.
+### 1. FoodShare Home Page
+![FoodShare Home Page](screenshots/home.png)
 
-## AI-Assisted Development Experience
+### 2. Donation Search
+![Donation Search](screenshots/donation-search.png)
 
-AI tools were used as development assistants during the project. Code0 was used to inspect existing functionality and implement a frontend search feature. The generated changes were reviewed and independently tested.
+### 3. Search No-Results Message
+![No Results](screenshots/no-results.png)
 
-| Activity | How Code0 helped | Independent verification | Outcome |
-|---|---|---|---|
-| Claim workflow inspection | Inspected the existing claim process and explained the frontend-to-backend flow. | Reviewed the React component, API function, Express route and Mongoose model. | Understood how donation claiming works and how duplicate claims are prevented. |
-| Donation search implementation | Added frontend search by food name and pickup location, including a no-results message. | Reviewed the code, tested search and clearing the search, and ran the frontend build and backend tests. | Search functionality implemented without changing the backend API. |
-| Additional activity | To be completed. | To be completed. | To be completed. |
+## AI-Assisted Development Experience (Code0)
 
-**AI tool transparency:** The initial project starter code was created with assistance from Claude. Code0 was subsequently used for specific inspection and implementation tasks. The code changes and application behaviour were independently reviewed and tested.
+The initial starter code was generated with Claude. The activities below describe my work with Code0 on that code.
+Code0 was used as an AI coding assistant to inspect the existing project, plan improvements, and implement selected features. I reviewed the suggested changes and independently tested the application.
+
+### Activity 1: Project Inspection and Understanding
+- **Task:** Inspect the existing FoodShare project and understand its donation-claiming workflow.
+- **How Code0 helped:** Analyzed the project structure and explained how the React frontend communicates with the Express backend and how donations are claimed using MongoDB.
+- **Independent verification:** Reviewed the relevant files, including `App.jsx`, `api.js`, `donations.js`, and the Donation model.
+- **Outcome:** Understood the existing application architecture and the claim workflow without modifying the code.
+
+### Activity 2: Donation Search Feature
+- **Task:** Add frontend search functionality for food donations.
+- **How Code0 helped:** Planned and implemented a search input that filters donations by food name and pickup location, ignoring letter case and surrounding spaces. Added a friendly no-results message.
+- **Independent verification:** Ran the frontend production build and manually tested matching searches, no-result searches, clearing the search field, posting, claiming, and deleting donations.
+- **Outcome:** Search functionality worked successfully without changing the backend API.
+
+### Activity 3: Backend Validation and API Testing
+- **Task:** Improve validation for donation claims.
+- **How Code0 helped:** Identified that non-string claimant names could be accepted and updated the claim route to reject missing, blank, numeric, and object-valued names. Added API tests for these cases.
+- **Independent verification:** Reviewed the modified backend route and test cases, then independently executed `npm test`.
+- **Outcome:** All four backend API tests passed successfully.
+
+### Overall Learning
+Using Code0 helped me understand an existing codebase, plan changes before implementation, improve backend validation, and add functionality. I also learned the importance of reviewing AI-generated code and independently verifying changes through builds and API tests.
 
 ## Known Limitations
 

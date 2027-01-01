@@ -25,7 +25,7 @@ router.patch('/:id/claim', async (req, res) => {
   const donation = await Donation.findOneAndUpdate(
     { _id: req.params.id, status: 'available', expiresAt: { $gt: new Date() } },
     { status: 'claimed', claimedBy: name },
-    { new: true }
+    { returnDocument: 'after' }
   );
   if (!donation) return res.status(409).json({ message: 'This food is no longer available' });
   res.json(donation);

@@ -2,7 +2,7 @@
   "name": "foodshare-server",
   "type": "module",
   "scripts": {
-    "dev": "node --env-file=.env --watch server.js",
+    "dev": "node --env-file=.env --watch-path=server.js --watch-path=routes --watch-path=models server.js",
     "test": "node --test tests/api.test.js"
   },
   "dependencies": {
